@@ -1,165 +1,106 @@
-# 📦 InventoCore ERP System
+<div align="center">
+  <img src="public/images/readme_banner.png" alt="InventoCore Banner" width="800" style="border-radius: 20px; margin-bottom: 20px;">
 
-[![Laravel Version](https://img.shields.io/badge/Laravel-11.x-red.svg)](https://laravel.com)
-[![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![PHP Version](https://img.shields.io/badge/PHP-8.3-777bb4.svg)](https://php.net)
+  # ✨ InventoCore ERP v1.0
+  ### *Sistem Manajemen Inventaris & Keuangan Masa Depan*
 
-**InventoCore** adalah sistem Enterprise Resource Planning (ERP) modern yang dirancang khusus untuk manajemen inventaris, transaksi penjualan (POS), pembelian (PO), dan pemantauan keuangan secara real-time. Dengan antarmuka *Glassmorphism* yang premium dan sistem backend yang kokoh, InventoCore memberikan kendali penuh atas bisnis Anda dalam satu platform terpadu.
+  [![Laravel](https://img.shields.io/badge/Laravel-11.x-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)](https://laravel.com)
+  [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)](https://postgresql.org)
+  [![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com)
+  [![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
 
----
-
-## 🚀 Fitur Utama & Menu
-
-### 📊 Dashboard Cerdas
-*   **Real-time Statistics**: Total barang, total stok, stok kritis, pendapatan, dan pengeluaran.
-*   **Interactive Charts**: Visualisasi tren penjualan 6 bulan terakhir menggunakan Chart.js.
-*   **Dynamic Period Filter**: Filter data dashboard berdasarkan rentang waktu (7, 30, atau 90 hari terakhir).
-*   **Recent Activities**: Pantau transaksi terbaru yang terjadi di sistem.
-
-### 📦 Manajemen Inventaris
-*   **Stok Barang**: CRUD (Create, Read, Update, Delete) barang dengan dukungan SKU unik, kategori, brand, dan satuan.
-*   **Multi-Warehouse**: Kelola barang di berbagai lokasi gudang.
-*   **Stock Alerts**: Indikator visual otomatis untuk barang yang mencapai batas stok minimum.
-*   **Stock Transfer**: Pindahkan stok antar gudang dengan pencatatan mutasi otomatis.
-
-### 🛒 Sistem Transaksi & Kasir
-*   **Point of Sale (POS)**: Sistem kasir online dengan fitur keranjang, hitung pajak (PPN 11%) otomatis, dan pemilihan customer dari database.
-*   **Purchase Order (PO)**: Kelola pemesanan barang ke supplier dengan fitur "Penerimaan Barang" yang otomatis menambah stok gudang.
-*   **Faktur / Invoice**: Pembuatan faktur profesional dengan status pembayaran (Pending/Paid) yang terintegrasi.
-*   **Riwayat Penjualan**: Lacak semua transaksi kasir yang telah selesai.
-
-### 💰 Keuangan & Pelaporan
-*   **Arus Kas (Cash Flow)**: Pencatatan jurnal otomatis untuk setiap uang masuk dan keluar.
-*   **Laba Rugi**: Analisis keuntungan bersih berdasarkan perbandingan pendapatan penjualan dan biaya pengeluaran.
-*   **Kartu Stok**: Riwayat mutasi mendetail per barang (masuk/keluar/penyesuaian).
-*   **Hutang & Piutang**: Manajemen tagihan ke supplier (hutang) dan dari customer (piutang) dengan fitur cicilan pembayaran.
-
-### 📋 Pusat Laporan (Export)
-*   Ekspor data ke format **PDF Professional** (menggunakan DomPDF).
-*   Ekspor data inventaris ke format **CSV/Excel**.
-*   Dukungan cetak laporan untuk: Inventaris, Penjualan, PO, Laba Rugi, dan Arus Kas.
+  **InventoCore** adalah platform ERP (Enterprise Resource Planning) premium yang menggabungkan keindahan desain *Glassmorphism* dengan ketangguhan backend *Headless API*. Dirancang untuk UMKM hingga Enterprise yang menginginkan kendali total atas stok, kasir, dan laporan keuangan dalam satu dashboard elegan.
+</div>
 
 ---
 
-## 🛠️ Arsitektur Teknologi
+## 💎 Apa yang Membuat InventoCore Berbeda?
 
-### **Backend (The Brain)**
-*   **Framework**: Laravel 11.x
-*   **Language**: PHP 8.3+
-*   **Database**: PostgreSQL (Support for MySQL/SQLite)
-*   **Security**: Role-Based Access Control (RBAC) - Admin, Manager, Cashier.
-*   **Middleware**: Custom `CheckRole` untuk proteksi menu sensitif.
+### 🚀 Dual-Engine Architecture
+InventoCore bekerja dalam dua mode sekaligus:
+1.  **Web Mode**: Tampilan dashboard siap pakai menggunakan Blade & Tailwind.
+2.  **API Mode (Headless)**: Seluruh backend bisa diakses via REST API untuk diintegrasikan dengan React, Flutter, atau aplikasi eksternal lainnya.
 
-### **Frontend (The Beauty)**
-*   **UI System**: Blade Templating Engine.
-*   **Styling**: Tailwind CSS (Modern Glassmorphism Design).
-*   **Icons**: Lucide Icons (Clean & Scalable).
-*   **Animations**: Custom CSS Transitions & Tailwind Animate.
-*   **Modals & Alerts**: SweetAlert2 untuk pengalaman pengguna yang interaktif.
+### 🎨 Desain Premium (Glassmorphism)
+Antarmuka pengguna yang dirancang dengan estetika modern, micro-animations, dan skema warna yang nyaman di mata, memberikan pengalaman kerja yang tidak membosankan.
 
----
-
-## 📥 Panduan Instalasi
-
-### **1. Prasyarat**
-Pastikan server/laptop Anda sudah terinstall:
-*   PHP >= 8.3
-*   Composer
-*   Node.js & NPM
-*   PostgreSQL (Atau ganti koneksi di .env)
-
-### **2. Langkah-langkah**
-1.  **Clone atau Extract Project**:
-    ```bash
-    git clone https://github.com/username/intentory.git
-    cd intentory
-    ```
-
-2.  **Install Dependensi Backend**:
-    ```bash
-    composer install
-    ```
-
-3.  **Konfigurasi Environment**:
-    Salin file `.env.example` menjadi `.env` dan sesuaikan konfigurasi database Anda.
-    ```bash
-    cp .env.example .env
-    php artisan key:generate
-    ```
-
-4.  **Migrasi Database**:
-    Jalankan migrasi untuk membuat struktur tabel.
-    ```bash
-    php artisan migrate
-    ```
-
-5.  **Install Dependensi Frontend**:
-    ```bash
-    npm install
-    npm run build
-    ```
+### 🔐 Keamanan Tingkat Tinggi
+*   **Sanctum API Protection**: Keamanan token untuk akses data luar.
+*   **Role-Based Access**: Pembatasan menu antara Admin, Manager, dan Kasir.
+*   **Audit Trail Protection**: Data barang tidak bisa dihapus jika memiliki riwayat transaksi untuk menjaga integritas laporan keuangan.
 
 ---
 
-## 🏃 Cara Menjalankan
+## 🛠️ Fitur Unggulan
 
-1.  **Jalankan Server Laravel**:
-    ```bash
-    php artisan serve
-    ```
-    Buka `http://127.0.0.1:8000` di browser Anda.
+### 📦 Manajemen Inventaris & Gudang
+- **Smart Stock**: Notifikasi otomatis saat stok mencapai batas minimum.
+- **Multi-Warehouse**: Pindahkan stok antar gudang dengan satu klik.
+- **Master Data**: Kelola Brand, Satuan, dan Kategori secara dinamis.
 
-2.  **Jalankan Vite (Opsional untuk Development)**:
-    Jika Anda melakukan perubahan pada CSS/JS, jalankan:
-    ```bash
-    npm run dev
-    ```
+### 🛒 Penjualan & Kasir (POS)
+- **Real-time Checkout**: Hitung otomatis total belanja, diskon, dan PPN.
+- **Customer Tracking**: Hubungkan transaksi dengan data pelanggan untuk analisis loyalitas.
+- **Invoice Generator**: Cetak faktur profesional dalam format PDF secara otomatis.
 
----
-
-## 🔐 Keamanan Sistem
-*   **Auto-Logout**: Sistem otomatis logout setelah 5 menit tidak aktif untuk menjaga keamanan data.
-*   **Delete Protection**: Barang yang memiliki riwayat transaksi tidak dapat dihapus secara permanen untuk menjaga integritas laporan audit keuangan.
-*   **Stock Protection**: POS memblokir penjualan jika stok fisik tidak mencukupi (Anti-Negative Stock).
+### 💰 Analisis Keuangan (Auto-Journal)
+- **Laba Rugi**: Laporan otomatis berdasarkan pendapatan real-time dan biaya operasional.
+- **Arus Kas**: Pantau setiap rupiah yang masuk dan keluar tanpa input manual.
+- **Kartu Stok**: Lacak mutasi barang secara mendetail (Siapa, Kapan, Berapa).
 
 ---
 
-## 🌐 API Reference (For React/Vue/Mobile)
+## 🌐 API Reference (Headless Ready)
 
-InventoCore sekarang mendukung **Headless Mode**. Anda bisa menggunakan backend ini sebagai API untuk aplikasi React, Vue, atau Mobile.
+InventoCore menyediakan **100% System Coverage** via API. Sempurna untuk Developer yang ingin membangun frontend sendiri.
 
-### **Authentication (Sanctum)**
-Hampir semua endpoint (kecuali Login) membutuhkan **Bearer Token**.
-1.  Tembak `POST /api/login` dengan body:
-    ```json
-    {
-      "email": "admin@example.com",
-      "password": "password",
-      "device_name": "postman"
-    }
-    ```
-2.  Ambil nilai `token` dari response.
-3.  Di Postman, buka tab **Authorization**, pilih **Bearer Token**, dan paste token tersebut.
-
-### **Endpoints Lengkap (100% System Coverage)**
-InventoCore menyediakan API untuk seluruh modul tanpa terkecuali:
-*   **Auth**: `POST /api/login`, `POST /api/logout`
-*   **Inventory**: `GET/POST /api/items`, `api/brands`, `api/units`, `api/warehouses`
-*   **Partners**: `GET/POST /api/suppliers`, `api/customers`
-*   **Transactions**: `POST /api/pos/checkout`, `GET/POST /api/purchase-orders`, `GET/POST /api/stock-opname`, `GET /api/invoices`
-*   **Management**: `GET/POST /api/users`
-*   **Finance**: `GET /api/finance/summary`
+| Endpoint | Method | Fungsi |
+| :--- | :--- | :--- |
+| `/api/login` | `POST` | Mendapatkan Bearer Token |
+| `/api/items` | `GET/POST` | Kelola Inventaris |
+| `/api/pos/checkout` | `POST` | Proses Penjualan |
+| `/api/finance/summary` | `GET` | Ambil Data Laba Rugi |
+| `/api/users` | `GET/POST` | Kelola Pengguna |
 
 ---
 
-## 📂 Struktur Database Penting
-*   `items`: Data induk barang.
-*   `transactions`: Jurnal pusat semua mutasi stok dan uang.
-*   `warehouses`: Lokasi penyimpanan.
-*   `purchase_orders`: Dokumen pembelian ke supplier.
-*   `debts`: Catatan hutang & piutang.
-*   `customers` & `suppliers`: Data relasi bisnis.
+## 📥 Panduan Instalasi Cepat
+
+### **Prasyarat**
+- PHP 8.3+ & Composer
+- Node.js & NPM
+- Database (PostgreSQL / MySQL)
+
+### **Langkah Instalasi**
+```bash
+# 1. Persiapan Folder
+git clone https://github.com/rexusts-code/SISINVKEU.git
+cd SISINVKEU
+
+# 2. Backend Setup
+composer install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate --seed
+
+# 3. Frontend Setup
+npm install
+npm run build
+
+# 4. Launch!
+php artisan serve
+```
 
 ---
 
-**Developed with ❤️ for InventoCore ERP.**
+## 🛡️ Struktur Keamanan & Optimasi
+- **Zero-Negative Stock**: Validasi ketat di backend agar stok tidak bisa minus.
+- **Database Optimized**: Query menggunakan agregasi SQL murni untuk performa maksimal pada data besar.
+- **Sanitized Input**: Pembersihan otomatis karakter non-numerik pada input harga/biaya.
+
+---
+
+<div align="center">
+  <p>Dikembangkan dengan semangat inovasi oleh <b>rexusts-code</b></p>
+  <p><i>"Satu Platform, Beribu Solusi Bisnis."</i></p>
+</div>

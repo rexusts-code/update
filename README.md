@@ -64,6 +64,60 @@ InventoCore menyediakan **100% System Coverage** via API. Sempurna untuk Develop
 
 ---
 
+## 🚀 Postman API Testing Guide
+
+Gunakan panduan ini untuk menguji seluruh sistem backend InventoCore melalui Postman.
+
+### **1. Authentication (Mendapatkan Token)**
+*   **Method**: `POST`
+*   **URL**: `{{base_url}}/api/login`
+*   **Body (raw JSON)**:
+    ```json
+    {
+      "email": "admin@example.com",
+      "password": "password",
+      "device_name": "postman"
+    }
+    ```
+> **Note**: Simpan nilai `token` dari response untuk digunakan di request selanjutnya.
+
+### **2. Mengambil Daftar Barang (GET)**
+*   **Method**: `GET`
+*   **URL**: `{{base_url}}/api/items`
+*   **Headers**:
+    *   `Authorization`: `Bearer {{your_token}}`
+    *   `Accept`: `application/json`
+
+### **3. Proses Penjualan / Checkout (POST)**
+*   **Method**: `POST`
+*   **URL**: `{{base_url}}/api/pos/checkout`
+*   **Headers**:
+    *   `Authorization`: `Bearer {{your_token}}`
+    *   `Content-Type`: `application/json`
+*   **Body (raw JSON)**:
+    ```json
+    {
+      "customer_id": 1,
+      "items": [
+        { "id": 1, "qty": 2 },
+        { "id": 5, "qty": 1 }
+      ]
+    }
+    ```
+
+### **4. Menambah Gudang Baru (POST)**
+*   **Method**: `POST`
+*   **URL**: `{{base_url}}/api/warehouses`
+*   **Body (raw JSON)**:
+    ```json
+    {
+      "name": "Gudang Cabang Bandung",
+      "location": "Jl. Merdeka No. 123"
+    }
+    ```
+
+---
+
 ## 📥 Panduan Instalasi Cepat
 
 ### **Prasyarat**

@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ $title ?? 'Dashboard' }} - InventoCore ERP</title>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #1e293b;
+            --bg: #f0f4f9;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--secondary);
+        }
+        h1, h2, h3, .font-heading { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .card {
+            background: white;
+            border-radius: 20px;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+        }
+        .sidebar-link {
+            color: #64748b;
+            transition: all 0.2s;
+            font-size: 0.875rem;
+        }
+        .sidebar-link:hover, .sidebar-link.active {
+            color: var(--primary);
+            background: rgba(37, 99, 235, 0.05);
+        }
+        .sidebar-link.active { font-weight: 600; }
+        .menu-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #94a3b8;
+            padding: 1.5rem 1rem 0.5rem;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 font-['Plus_Jakarta_Sans',sans-serif] text-slate-900 min-h-screen overflow-x-hidden">
+    <!-- Mobile Header -->
+    <header class="lg:hidden bg-white border-b border-slate-200 px-4 py-4 sticky top-0 z-40 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+            <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
+                <i data-lucide="box" class="w-5 h-5 text-white"></i>
+            </div>
+            <span class="font-black text-lg tracking-tight">Invento<span class="text-blue-600">Core</span></span>
+        </div>
+        <button onclick="toggleSidebar()" class="p-2 hover:bg-slate-100 rounded-lg transition-colors">
+            <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+    </header>
+
+    <div class="flex">
+        <!-- Sidebar Overlay -->
+        <div id="sidebar-overlay" onclick="toggleSidebar()" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-40 hidden lg:hidden"></div>
+
+        <!-- Sidebar -->
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-72 bg-white border-r border-slate-200 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out lg:sticky lg:top-0 lg:h-screen">
+            <div class="p-6 h-full flex flex-col">
+                <div class="flex items-center justify-between mb-8">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center shadow-lg shadow-blue-500/20">
+                            <i data-lucide="box" class="w-6 h-6 text-white"></i>
+                        </div>
+                        <span class="font-black text-xl tracking-tight">Invento<span class="text-blue-600">Core</span></span>
+                    </div>
+                    <button onclick="toggleSidebar()" class="lg:hidden p-2 hover:bg-slate-100 rounded-lg">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+                
+                <nav class="flex-1 overflow-y-auto space-y-1 pr-2 custom-scrollbar">
+            <a href="{{ route('dashboard') }}" class="sidebar-link {{ request()->routeIs('dashboard') ? 'active' : '' }} flex items-center gap-3 px-4 py-3 rounded-xl">
+                <i data-lucide="home" class="w-4 h-4"></i> Dashboard
+            </a>
+
+            <div class="menu-label">Inventaris</div>
+            <a href="{{ route('inventory.index') }}" class="sidebar-link {{ request()->routeIs('inventory.index') ? 'active' : '' }} flex items-center gap-3 px-4 py-2 rounded-xl">
+                <i data-lucide="package" class="w-4 h-4"></i> Stok Barang
+            </a>
+            <a href="{{ route('warehouses.index') }}" class="sidebar-link {{ request()->routeIs('warehouses.*') ? 'active' : '' }} flex items-center gap-3 px-4 py-2 rounded-xl">
+                <i data-lucide="warehouse" class="w-4 h-4"></i> Manajemen Gudang
+            </a>
+            <a href="{{ route('stock-opname.index') }}" class="sidebar-link {{ request()->routeIs('stock-opname.*') ? 'active' : '' }} flex items-center gap-3 px-4 py-2 rounded-xl">
+                <i data-lucide="clipboard-check" class="w-4 h-4"></i> Stok Opname
+            </a>
+
+            <div class="menu-label">Transaksi</div>
+            <a href="{{ route('pos.index') }}" class="sidebar-link {{ request()->routeIs('pos.index') ? 'active' : '' }} flex items-center gap-3 px-4 py-2 rounded-xl">
+                <i data-lucide="shopping-cart" class="w-4 h-4"></i> Kasir (POS)
+            </a>
+            <a href="{{ route('pos.history') }}" class="sidebar-link {{ request()->routeIs('pos.history') ? 'active' : '' }} flex items-center gap-3 px-4 py-2 rounded-xl">
+                <i data-lucide="history" class="w-4 h-4"></i> Riwayat Penjualan
+            </a>
+            <a href="{{ route('purchase-orders.index') }}" class="sidebar-link {{ request()->routeIs('purchase-orders.*') ? 'active' : '' }} flex items-center gap-3 px-4 py-2 rounded-xl">
+                <i data-lucide="shopping-bag" class="w-4 h-4"></i> Pembelian (PO)
+            </a>
+            <a href="{{ route('invoices.index') }}" class="sidebar-link {{ request()->routeIs('invoices.*') ? 'active' : '' }} flex items-center gap-3 px-4 py-2 rounded-xl">
+                <i data-lucide="file-text" class="w-4 h-4"></i> Faktur / Invoice
+            </a>
+
+            <div class="menu-label">Keuangan</div>
+            <a href="{{ route('finance.index') }}" class="sidebar-link {{ request()->routeIs('finance.index') ? 'active' : '' }} flex items-center gap-3 px-4 py-2 rounded-xl">
+                <i data-lucide="wallet" class="w-4 h-4"></i> Arus Kas
+            </a>
+            <a href="{{ route('debts.index') }}" class="sidebar-link {{ request()->routeIs('debts.*') ? 'active' : '' }} flex items-center gap-3 px-4 py-2 rounded-xl">
+                <i data-lucide="book-open" class="w-4 h-4"></i> Hutang & Piutang
+            </a>
+            <a href="{{ route('reports.profit_loss') }}" class="sidebar-link {{ request()->routeIs('reports.profit_loss') ? 'active' : '' }} flex items-center gap-3 px-4 py-2 rounded-xl">
+                <i data-lucide="bar-chart-big" class="w-4 h-4"></i> Laba Rugi
+            </a>
+            <a href="{{ route('reports.cash_flow') }}" class="sidebar-link {{ request()->routeIs('reports.cash_flow') ? 'active' : '' }} flex items-center gap-3 px-4 py-2 rounded-xl">
+                <i data-lucide="landmark" class="w-4 h-4"></i> Arus Kas
+            </a>
+            <a href="{{ route('reports.stock_card') }}" class="sidebar-link {{ request()->routeIs('reports.stock_card') ? 'active' : '' }} flex items-center gap-3 px-4 py-2 rounded-xl">
+                <i data-lucide="layers" class="w-4 h-4"></i> Kartu Stok
+            </a>
+
+            <div class="menu-label">Manajemen</div>
+            <a href="{{ route('suppliers.index') }}" class="sidebar-link {{ request()->routeIs('suppliers.*') ? 'active' : '' }} flex items-center gap-3 px-4 py-2 rounded-xl">
+                <i data-lucide="truck" class="w-4 h-4"></i> Manajemen Supplier
+            </a>
+            <a href="{{ route('customers.index') }}" class="sidebar-link {{ request()->routeIs('customers.*') ? 'active' : '' }} flex items-center gap-3 px-4 py-2 rounded-xl">
+                <i data-lucide="users" class="w-4 h-4"></i> Manajemen Customer
+            </a>
+            <a href="{{ route('reports.center') }}" class="sidebar-link {{ request()->routeIs('reports.center') ? 'active' : '' }} flex items-center gap-3 px-4 py-2 rounded-xl">
+                <i data-lucide="file-down" class="w-4 h-4"></i> Pusat Laporan (Export)
+            </a>
+            <a href="{{ route('users.index') }}" class="sidebar-link {{ request()->routeIs('users.*') ? 'active' : '' }} flex items-center gap-3 px-4 py-2 rounded-xl">
+                <i data-lucide="users-2" class="w-4 h-4"></i> Manajemen User
+            </a>
+            <a href="{{ route('brands.index') }}" class="sidebar-link {{ request()->routeIs('brands.*') ? 'active' : '' }} flex items-center gap-3 px-4 py-2 rounded-xl">
+                <i data-lucide="tag" class="w-4 h-4"></i> Manajemen Brand
+            </a>
+            <a href="{{ route('units.index') }}" class="sidebar-link {{ request()->routeIs('units.*') ? 'active' : '' }} flex items-center gap-3 px-4 py-2 rounded-xl">
+                <i data-lucide="ruler" class="w-4 h-4"></i> Manajemen Satuan
+            </a>
+            <a href="{{ route('profile.edit') }}" class="sidebar-link {{ request()->routeIs('profile.edit') ? 'active' : '' }} flex items-center gap-3 px-4 py-2 rounded-xl">
+                <i data-lucide="user-cog" class="w-4 h-4"></i> Pengaturan Profil
+            </a>
+        </nav>
+
+        <div class="p-6 border-t border-slate-100">
+            <form method="POST" action="{{ route('logout') }}">
+                @csrf
+                <button type="submit" class="w-full sidebar-link flex items-center gap-3 px-4 py-3 rounded-xl text-rose-500 hover:bg-rose-50 hover:text-rose-600 font-bold">
+                    <i data-lucide="log-out" class="w-4 h-4"></i> Keluar Sistem
+                </button>
+            </form>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 w-full lg:max-w-[calc(100%-18rem)]">
+        <!-- Top Navigation -->
+        <header class="bg-white border-b border-slate-200 px-4 lg:px-8 py-4 sticky top-0 z-30 hidden lg:flex items-center justify-between">
+            <div class="flex items-center gap-4">
+                <h1 class="text-xl font-bold text-slate-800">{{ $title ?? 'Dashboard' }}</h1>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="text-right hidden sm:block">
+                    <p class="text-sm font-bold text-slate-900">{{ Auth::user()->name }}</p>
+                    <p class="text-[10px] uppercase tracking-widest font-bold text-blue-600">{{ Auth::user()->role ?? 'Administrator' }}</p>
+                </div>
+                <div class="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center text-blue-600 font-bold border border-blue-200">
+                    {{ substr(Auth::user()->name, 0, 1) }}
+                </div>
+            </div>
+        </header>
+
+        <!-- Page Content -->
+        <div class="p-4 lg:p-10 min-h-[calc(100vh-4.5rem)]">
+            @if(session('success'))
+                <div class="mb-6 p-4 bg-emerald-50 border border-emerald-100 text-emerald-700 rounded-xl flex items-center gap-3">
+                    <i data-lucide="check-circle" class="w-5 h-5"></i>
+                    {{ session('success') }}
+                </div>
+            @endif
+
+            @if(session('error'))
+                <div class="mb-6 p-4 bg-rose-50 border border-rose-100 text-rose-700 rounded-xl flex items-center gap-3">
+                    <i data-lucide="alert-circle" class="w-5 h-5"></i>
+                    {{ session('error') }}
+                </div>
+            @endif
+
+            @yield('content')
+        </div>
+    </main>
+</div>
+
+    <script>
+        lucide.createIcons();
+
+        // Fitur Auto Logout setelah 5 menit tidak aktif
+        let inactivityTime = function () {
+            let time;
+            window.onload = resetTimer;
+            document.onmousemove = resetTimer;
+            document.onkeypress = resetTimer;
+            document.ontouchstart = resetTimer;
+            document.onclick = resetTimer;
+
+            function logout() {
+                const logoutForm = document.createElement('form');
+                logoutForm.method = 'POST';
+                logoutForm.action = "{{ route('logout') }}";
+                const csrfInput = document.createElement('input');
+                csrfInput.type = 'hidden';
+                csrfInput.name = '_token';
+                csrfInput.value = "{{ csrf_token() }}";
+                logoutForm.appendChild(csrfInput);
+                document.body.appendChild(logoutForm);
+                logoutForm.submit();
+            }
+
+            function resetTimer() {
+                clearTimeout(time);
+                time = setTimeout(logout, 5 * 60 * 1000); 
+            }
+        };
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebar-overlay');
+            const isHidden = sidebar.classList.contains('-translate-x-full');
+            
+            if (isHidden) {
+                sidebar.classList.remove('-translate-x-full');
+                overlay.classList.remove('hidden');
+            } else {
+                sidebar.classList.add('-translate-x-full');
+                overlay.classList.add('hidden');
+            }
+        }
+
+        inactivityTime();
+
+        // Global SweetAlert Delete Confirmation
+        document.addEventListener('click', function(e) {
+            const deleteBtn = e.target.closest('.delete-confirm');
+            if (deleteBtn) {
+                e.preventDefault();
+                e.stopPropagation();
+                
+                const form = deleteBtn.closest('form');
+                if (!form) return;
+                
+                Swal.fire({
+                    title: 'Apakah Anda yakin?',
+                    text: "Data yang dihapus tidak bisa dikembalikan!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#2563eb',
+                    cancelButtonColor: '#f43f5e',
+                    confirmButtonText: 'Ya, Hapus!',
+                    cancelButtonText: 'Batal',
+                    customClass: {
+                        popup: 'rounded-2xl',
+                        confirmButton: 'rounded-xl font-bold px-6 py-3',
+                        cancelButton: 'rounded-xl font-bold px-6 py-3'
+                    }
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        form.submit();
+                    }
+                });
+            }
+        });
+    </script>
+    @stack('scripts')
+</body>
+</html>

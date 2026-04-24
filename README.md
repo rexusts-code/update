@@ -1,5 +1,4 @@
 <div align="center">
-  <img src="public/images/readme_banner.png" alt="InventoCore Banner" width="800" style="border-radius: 20px; margin-bottom: 20px;">
 
   # ✨ InventoCore ERP v1.0
   ### *Sistem Manajemen Inventaris & Keuangan Masa Depan*

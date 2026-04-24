@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - InventoCore</title>
+    <title>Login - INVENTORY</title>
+    <link rel="icon" type="image/png" href="/images/logo.png">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,16 +22,20 @@
             border-radius: 24px;
             box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
         }
+        .logo-img {
+            mix-blend-mode: multiply;
+            filter: contrast(1.1);
+        }
     </style>
 </head>
 <body class="min-h-screen flex items-center justify-center p-6">
     <div class="max-w-md w-full">
         <div class="text-center mb-10">
-            <div class="w-16 h-16 bg-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg shadow-blue-500/20">
-                <i data-lucide="layout-grid" class="w-10 h-10 text-white"></i>
+            <div class="mb-4 transform hover:scale-110 transition-transform duration-500">
+                <img src="/images/logo.png" alt="INVENTORY Logo" class="mx-auto w-24 h-24 object-contain drop-shadow-xl logo-img">
             </div>
             <h1 class="text-3xl font-extrabold font-heading tracking-tight text-slate-900">Selamat Datang</h1>
-            <p class="text-slate-500 mt-2">Masuk ke akun InventoCore Anda</p>
+            <p class="text-slate-500 mt-2">Masuk ke akun INVENTORY Anda</p>
         </div>
 
         <div class="glass-card p-8 md:p-10">
@@ -88,7 +93,7 @@
         </div>
 
         <p class="text-center mt-10 text-slate-400 text-xs">
-            &copy; 2024 InventoCore System. Seluruh hak cipta dilindungi.
+            &copy; 2024 INVENTORY System. Seluruh hak cipta dilindungi.
         </p>
     </div>
 

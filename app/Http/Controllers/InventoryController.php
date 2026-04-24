@@ -6,10 +6,27 @@ use Illuminate\Http\Request;
 
 class InventoryController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $items = \App\Models\Item::with(['warehouse', 'brand', 'unit'])->latest()->get();
-        return view('inventory.index', compact('items'));
+        $query = \App\Models\Item::with(['warehouse', 'brand', 'unit'])->latest();
+
+        if ($request->filled('search')) {
+            $search = $request->search;
+            $query->where(function($q) use ($search) {
+                $q->where('name', 'like', "%{$search}%")
+                  ->orWhere('sku', 'like', "%{$search}%")
+                  ->orWhere('category', 'like', "%{$search}%");
+            });
+        }
+
+        if ($request->filled('warehouse_id')) {
+            $query->where('warehouse_id', $request->warehouse_id);
+        }
+
+        $items = $query->get();
+        $warehouses = \App\Models\Warehouse::all();
+        
+        return view('inventory.index', compact('items', 'warehouses'));
     }
 
     public function create()

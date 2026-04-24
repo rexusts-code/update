@@ -18,7 +18,7 @@ class UserApiController extends Controller
             'name' => 'required',
             'email' => 'required|email|unique:users',
             'password' => 'required|min:8',
-            'role' => 'required|in:admin,manager,cashier'
+            'role' => 'required|in:admin,manager,cashier,owner'
         ]);
 
         $user = User::create([

@@ -40,9 +40,21 @@ class FinanceController extends Controller
         return redirect()->route('finance.index')->with('success', 'Transaksi berhasil dicatat.');
     }
 
-    public function destroy(Transaction $transaction)
+    public function destroy(Transaction $finance)
     {
+        $transaction = $finance;
+        $item = $transaction->item;
+        
+        if ($item) {
+            if ($transaction->type === 'income') {
+                $item->stock += $transaction->quantity;
+            } else {
+                $item->stock -= $transaction->quantity;
+            }
+            $item->save();
+        }
+
         $transaction->delete();
-        return redirect()->route('finance.index')->with('success', 'Transaksi berhasil dihapus.');
+        return redirect()->route('finance.index')->with('success', 'Transaksi berhasil dihapus dan stok dikembalikan.');
     }
 }

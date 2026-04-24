@@ -18,9 +18,10 @@ use App\Http\Controllers\Api\UserApiController;
 
 // Public Auth
 Route::post('/login', [AuthApiController::class, 'login']);
+Route::get('/test', function() { return response()->json(['message' => 'API is working']); });
 
 // Protected Routes
-Route::middleware('auth:sanctum')->group(function () {
+Route::middleware('auth:sanctum')->name('api.')->group(function () {
     Route::post('/logout', [AuthApiController::class, 'logout']);
     Route::get('/user', function (Request $request) { return $request->user(); });
 
@@ -43,6 +44,6 @@ Route::middleware('auth:sanctum')->group(function () {
     // Finance & Reports
     Route::get('/finance/summary', [FinanceApiController::class, 'summary']);
     
-    // User Management (Admin Only check inside controller)
+    // User Management
     Route::apiResource('users', UserApiController::class);
 });

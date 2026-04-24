@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $title ?? 'Dashboard' }} - InventoCore ERP</title>
+    <title>{{ $title ?? 'Dashboard' }} - INVENTORY ERP</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <link rel="icon" type="image/png" href="/images/logo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -47,16 +48,18 @@
             color: #94a3b8;
             padding: 1.5rem 1rem 0.5rem;
         }
+        .logo-img {
+            mix-blend-mode: multiply;
+            filter: contrast(1.1);
+        }
     </style>
 </head>
 <body class="bg-slate-50 font-['Plus_Jakarta_Sans',sans-serif] text-slate-900 min-h-screen overflow-x-hidden">
     <!-- Mobile Header -->
     <header class="lg:hidden bg-white border-b border-slate-200 px-4 py-4 sticky top-0 z-40 flex items-center justify-between">
         <div class="flex items-center gap-2">
-            <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
-                <i data-lucide="box" class="w-5 h-5 text-white"></i>
-            </div>
-            <span class="font-black text-lg tracking-tight">Invento<span class="text-blue-600">Core</span></span>
+            <img src="/images/logo.png" alt="INVENTORY Logo" class="w-10 h-10 object-contain logo-img">
+            <span class="font-black text-xl tracking-tight text-slate-900">INVENTORY</span>
         </div>
         <button onclick="toggleSidebar()" class="p-2 hover:bg-slate-100 rounded-lg transition-colors">
             <i data-lucide="menu" class="w-6 h-6"></i>
@@ -72,10 +75,8 @@
             <div class="p-6 h-full flex flex-col">
                 <div class="flex items-center justify-between mb-8">
                     <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center shadow-lg shadow-blue-500/20">
-                            <i data-lucide="box" class="w-6 h-6 text-white"></i>
-                        </div>
-                        <span class="font-black text-xl tracking-tight">Invento<span class="text-blue-600">Core</span></span>
+                        <img src="/images/logo.png" alt="INVENTORY Logo" class="w-12 h-12 object-contain logo-img">
+                        <span class="font-black text-2xl tracking-tight text-slate-900 uppercase">INVENTORY</span>
                     </div>
                     <button onclick="toggleSidebar()" class="lg:hidden p-2 hover:bg-slate-100 rounded-lg">
                         <i data-lucide="x" class="w-5 h-5"></i>
@@ -87,6 +88,7 @@
                 <i data-lucide="home" class="w-4 h-4"></i> Dashboard
             </a>
 
+            @if(in_array(auth()->user()->role, ['admin', 'owner', 'manager']))
             <div class="menu-label">Inventaris</div>
             <a href="{{ route('inventory.index') }}" class="sidebar-link {{ request()->routeIs('inventory.index') ? 'active' : '' }} flex items-center gap-3 px-4 py-2 rounded-xl">
                 <i data-lucide="package" class="w-4 h-4"></i> Stok Barang
@@ -97,6 +99,7 @@
             <a href="{{ route('stock-opname.index') }}" class="sidebar-link {{ request()->routeIs('stock-opname.*') ? 'active' : '' }} flex items-center gap-3 px-4 py-2 rounded-xl">
                 <i data-lucide="clipboard-check" class="w-4 h-4"></i> Stok Opname
             </a>
+            @endif
 
             <div class="menu-label">Transaksi</div>
             <a href="{{ route('pos.index') }}" class="sidebar-link {{ request()->routeIs('pos.index') ? 'active' : '' }} flex items-center gap-3 px-4 py-2 rounded-xl">
@@ -105,13 +108,17 @@
             <a href="{{ route('pos.history') }}" class="sidebar-link {{ request()->routeIs('pos.history') ? 'active' : '' }} flex items-center gap-3 px-4 py-2 rounded-xl">
                 <i data-lucide="history" class="w-4 h-4"></i> Riwayat Penjualan
             </a>
+            
+            @if(in_array(auth()->user()->role, ['admin', 'owner', 'manager']))
             <a href="{{ route('purchase-orders.index') }}" class="sidebar-link {{ request()->routeIs('purchase-orders.*') ? 'active' : '' }} flex items-center gap-3 px-4 py-2 rounded-xl">
                 <i data-lucide="shopping-bag" class="w-4 h-4"></i> Pembelian (PO)
             </a>
             <a href="{{ route('invoices.index') }}" class="sidebar-link {{ request()->routeIs('invoices.*') ? 'active' : '' }} flex items-center gap-3 px-4 py-2 rounded-xl">
                 <i data-lucide="file-text" class="w-4 h-4"></i> Faktur / Invoice
             </a>
+            @endif
 
+            @if(in_array(auth()->user()->role, ['admin', 'owner', 'manager']))
             <div class="menu-label">Keuangan</div>
             <a href="{{ route('finance.index') }}" class="sidebar-link {{ request()->routeIs('finance.index') ? 'active' : '' }} flex items-center gap-3 px-4 py-2 rounded-xl">
                 <i data-lucide="wallet" class="w-4 h-4"></i> Arus Kas
@@ -128,7 +135,9 @@
             <a href="{{ route('reports.stock_card') }}" class="sidebar-link {{ request()->routeIs('reports.stock_card') ? 'active' : '' }} flex items-center gap-3 px-4 py-2 rounded-xl">
                 <i data-lucide="layers" class="w-4 h-4"></i> Kartu Stok
             </a>
+            @endif
 
+            @if(in_array(auth()->user()->role, ['admin', 'owner', 'manager']))
             <div class="menu-label">Manajemen</div>
             <a href="{{ route('suppliers.index') }}" class="sidebar-link {{ request()->routeIs('suppliers.*') ? 'active' : '' }} flex items-center gap-3 px-4 py-2 rounded-xl">
                 <i data-lucide="truck" class="w-4 h-4"></i> Manajemen Supplier
@@ -139,15 +148,24 @@
             <a href="{{ route('reports.center') }}" class="sidebar-link {{ request()->routeIs('reports.center') ? 'active' : '' }} flex items-center gap-3 px-4 py-2 rounded-xl">
                 <i data-lucide="file-down" class="w-4 h-4"></i> Pusat Laporan (Export)
             </a>
+            @endif
+
+            @if(in_array(auth()->user()->role, ['admin', 'owner']))
             <a href="{{ route('users.index') }}" class="sidebar-link {{ request()->routeIs('users.*') ? 'active' : '' }} flex items-center gap-3 px-4 py-2 rounded-xl">
                 <i data-lucide="users-2" class="w-4 h-4"></i> Manajemen User
             </a>
+            @endif
+
+            @if(in_array(auth()->user()->role, ['admin', 'owner', 'manager']))
             <a href="{{ route('brands.index') }}" class="sidebar-link {{ request()->routeIs('brands.*') ? 'active' : '' }} flex items-center gap-3 px-4 py-2 rounded-xl">
                 <i data-lucide="tag" class="w-4 h-4"></i> Manajemen Brand
             </a>
             <a href="{{ route('units.index') }}" class="sidebar-link {{ request()->routeIs('units.*') ? 'active' : '' }} flex items-center gap-3 px-4 py-2 rounded-xl">
                 <i data-lucide="ruler" class="w-4 h-4"></i> Manajemen Satuan
             </a>
+            @endif
+
+            <div class="menu-label">Sistem</div>
             <a href="{{ route('profile.edit') }}" class="sidebar-link {{ request()->routeIs('profile.edit') ? 'active' : '' }} flex items-center gap-3 px-4 py-2 rounded-xl">
                 <i data-lucide="user-cog" class="w-4 h-4"></i> Pengaturan Profil
             </a>

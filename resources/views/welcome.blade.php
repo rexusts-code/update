@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>InventoCore - Sistem Manajemen Inventaris & Keuangan</title>
+    <title>INVENTORY - Sistem Manajemen Inventaris & Keuangan</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,17 +15,21 @@
             background-color: #f0f4f9;
             color: #1e293b;
         }
-        .font-heading { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .font-heading { font-family: 'Inter', sans-serif; }
+        .logo-img {
+            mix-blend-mode: multiply;
+            filter: contrast(1.1);
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col items-center justify-center p-6 text-center">
     <div class="max-w-3xl w-full">
-        <div class="w-20 h-20 bg-blue-600 rounded-3xl flex items-center justify-center mx-auto mb-8 shadow-xl shadow-blue-500/20 transform rotate-3">
-            <i data-lucide="layout-grid" class="w-12 h-12 text-white"></i>
+        <div class="mb-8 transform hover:scale-110 transition-transform duration-500">
+            <img src="/images/logo.png" alt="INVENTORY Logo" class="mx-auto w-32 h-32 object-contain drop-shadow-2xl logo-img">
         </div>
         
-        <h1 class="text-5xl md:text-6xl font-extrabold font-heading tracking-tight text-slate-900 mb-6">
-            Kelola Bisnis Lebih <span class="text-blue-600">Cerdas</span> & <span class="text-blue-600">Efisien</span>
+        <h1 class="text-5xl md:text-6xl font-extrabold font-heading tracking-tight text-slate-900 mb-6 uppercase">
+            INVENTORY <span class="text-blue-600">Enterprise</span>
         </h1>
         
         <p class="text-xl text-slate-500 mb-12 max-w-2xl mx-auto leading-relaxed">

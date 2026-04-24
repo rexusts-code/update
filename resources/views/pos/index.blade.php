@@ -7,7 +7,7 @@
         <div class="card p-4 flex flex-col sm:flex-row items-center gap-4">
             <div class="w-full relative">
                 <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400"></i>
-                <input type="text" placeholder="Scan Barcode atau Cari Nama Barang..." class="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500/20 outline-none">
+                <input type="text" id="pos-search" onkeyup="filterItems()" placeholder="Cari Nama Barang atau SKU..." class="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500/20 outline-none">
             </div>
             <button class="w-full sm:w-auto p-3 bg-slate-100 text-slate-600 rounded-xl hover:bg-slate-200 transition-all flex items-center justify-center gap-2">
                 <i data-lucide="scan-barcode" class="w-6 h-6"></i>
@@ -17,7 +17,10 @@
 
         <div class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4">
             @foreach($items as $item)
-            <button onclick="addToCart({{ $item->id }}, '{{ $item->name }}', {{ $item->price }})" class="card p-3 sm:p-4 text-left hover:border-blue-500 hover:shadow-lg transition-all group">
+            <button onclick="addToCart({{ $item->id }}, '{{ $item->name }}', {{ $item->price }}, {{ $item->stock }})" 
+                    data-name="{{ strtolower($item->name) }}" 
+                    data-sku="{{ strtolower($item->sku) }}"
+                    class="pos-item-card card p-3 sm:p-4 text-left hover:border-blue-500 hover:shadow-lg transition-all group {{ $item->stock <= 0 ? 'opacity-50 cursor-not-allowed' : '' }}">
                 <div class="w-full aspect-square bg-slate-100 rounded-lg mb-3 flex items-center justify-center overflow-hidden group-hover:bg-blue-50 transition-colors">
                     @if($item->image)
                         <img src="{{ $item->image }}" alt="{{ $item->name }}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
@@ -85,14 +88,36 @@
 <script>
     let cart = [];
 
-    function addToCart(id, name, price) {
+    function addToCart(id, name, price, stock) {
         const index = cart.findIndex(item => item.id === id);
+        const currentQty = index > -1 ? cart[index].qty : 0;
+
+        if (currentQty + 1 > stock) {
+            Swal.fire({ icon: 'warning', title: 'Stok Terbatas', text: `Stok '${name}' tidak mencukupi!`, customClass: { popup: 'rounded-2xl' } });
+            return;
+        }
+
         if (index > -1) {
             cart[index].qty++;
         } else {
             cart.push({ id, name, price, qty: 1 });
         }
         renderCart();
+    }
+
+    function filterItems() {
+        const query = document.getElementById('pos-search').value.toLowerCase();
+        const items = document.querySelectorAll('.pos-item-card');
+        
+        items.forEach(item => {
+            const name = item.getAttribute('data-name');
+            const sku = item.getAttribute('data-sku');
+            if (name.includes(query) || sku.includes(query)) {
+                item.classList.remove('hidden');
+            } else {
+                item.classList.add('hidden');
+            }
+        });
     }
 
     function removeFromCart(id) {

@@ -22,6 +22,7 @@
                 <th>Tanggal</th>
                 <th>Barang</th>
                 <th>Jumlah</th>
+                <th>Metode</th>
                 <th>Harga Satuan</th>
                 <th>Total</th>
             </tr>
@@ -34,6 +35,7 @@
                 <td>{{ date('d/m/Y H:i', strtotime($trx->transaction_date)) }}</td>
                 <td>{{ $trx->item->name }}</td>
                 <td>{{ $trx->quantity }}</td>
+                <td style="text-transform: uppercase;">{{ $trx->payment_method ?? 'cash' }}</td>
                 <td>Rp {{ number_format($trx->item->price, 0, ',', '.') }}</td>
                 <td>Rp {{ number_format($trx->total_price, 0, ',', '.') }}</td>
             </tr>
@@ -41,7 +43,7 @@
         </tbody>
         <tfoot>
             <tr style="background-color: #eee; font-weight: bold;">
-                <td colspan="4" style="text-align: right;">GRAND TOTAL</td>
+                <td colspan="5" style="text-align: right;">GRAND TOTAL</td>
                 <td>Rp {{ number_format($grandTotal, 0, ',', '.') }}</td>
             </tr>
         </tfoot>

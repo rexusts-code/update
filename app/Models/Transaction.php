@@ -15,6 +15,9 @@ class Transaction extends Model
         'total_price',
         'transaction_date',
         'note',
+        'payment_method',
+        'amount_received',
+        'discount',
     ];
 
     public function item()

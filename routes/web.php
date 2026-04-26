@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\POSController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -16,10 +17,21 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
-    Route::get('/pos', [\App\Http\Controllers\POSController::class, 'index'])->name('pos.index');
-    Route::post('/pos', [\App\Http\Controllers\POSController::class, 'store'])->name('pos.store');
+    Route::get('/pos', [POSController::class, 'index'])->name('pos.index');
+    Route::post('/pos/store', [POSController::class, 'store'])->name('pos.store');
+    Route::post('/pos/update-qris', [POSController::class, 'updateQris'])->name('pos.update_qris');
+    Route::post('/pos/update-bank', [POSController::class, 'updateBank'])->name('pos.update_bank');
     Route::get('/pos-history', [\App\Http\Controllers\POSController::class, 'history'])->name('pos.history');
+    Route::get('/pos-settings', [\App\Http\Controllers\PaymentMethodController::class, 'index'])->name('pos.settings');
+    Route::post('/pos-settings', [\App\Http\Controllers\PaymentMethodController::class, 'store'])->name('pos.settings.store');
+    Route::put('/pos-settings/{paymentMethod}', [\App\Http\Controllers\PaymentMethodController::class, 'update'])->name('pos.settings.update');
+    Route::delete('/pos-settings/{paymentMethod}', [\App\Http\Controllers\PaymentMethodController::class, 'destroy'])->name('pos.settings.destroy');
+    Route::patch('/pos-settings/{paymentMethod}/toggle', [\App\Http\Controllers\PaymentMethodController::class, 'toggleStatus'])->name('pos.settings.toggle');
     Route::get('/pos-export', [\App\Http\Controllers\POSController::class, 'exportPdf'])->name('pos.export');
+
+    // Buku Besar (Ledger) Routes
+    Route::get('/ledger', [\App\Http\Controllers\GeneralLedgerController::class, 'index'])->name('ledger.index');
+    Route::post('/ledger/journal', [\App\Http\Controllers\GeneralLedgerController::class, 'storeJournal'])->name('ledger.journal.store');
 
     // --- Group 2: Manager, Admin, Owner Only ---
     Route::middleware('role:admin,manager,owner')->group(function () {
@@ -42,6 +54,8 @@ Route::middleware('auth')->group(function () {
         Route::get('/reports/stock-card', [\App\Http\Controllers\ReportController::class, 'stockCard'])->name('reports.stock_card');
         Route::get('/reports/stock-card/export', [\App\Http\Controllers\ReportController::class, 'exportStockCard'])->name('reports.stock_card.export');
         Route::get('/reports/center', [\App\Http\Controllers\ReportCenterController::class, 'index'])->name('reports.center');
+        Route::get('/reports/inventory/pdf', [\App\Http\Controllers\ReportCenterController::class, 'exportInventoryPdf'])->name('export.inventory.pdf');
+        Route::get('/reports/inventory/csv', [\App\Http\Controllers\ReportCenterController::class, 'exportInventoryCsv'])->name('export.inventory.csv');
         
         // Purchase & Invoices
         Route::resource('purchase-orders', \App\Http\Controllers\PurchaseOrderController::class);

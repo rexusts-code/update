@@ -12,6 +12,7 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
     <style>
         :root {
             --primary: #2563eb;
@@ -123,6 +124,11 @@
             <a href="{{ route('finance.index') }}" class="sidebar-link {{ request()->routeIs('finance.index') ? 'active' : '' }} flex items-center gap-3 px-4 py-2 rounded-xl">
                 <i data-lucide="wallet" class="w-4 h-4"></i> Arus Kas
             </a>
+            
+            <a href="{{ route('ledger.index') }}" class="sidebar-link {{ request()->routeIs('ledger.*') ? 'active' : '' }} flex items-center gap-3 px-4 py-2 rounded-xl">
+                <i data-lucide="book-marked" class="w-4 h-4"></i> Buku Besar (Ledger)
+            </a>
+
             <a href="{{ route('debts.index') }}" class="sidebar-link {{ request()->routeIs('debts.*') ? 'active' : '' }} flex items-center gap-3 px-4 py-2 rounded-xl">
                 <i data-lucide="book-open" class="w-4 h-4"></i> Hutang & Piutang
             </a>
@@ -165,7 +171,11 @@
             </a>
             @endif
 
-            <div class="menu-label">Sistem</div>
+            @if(in_array(auth()->user()->role, ['admin', 'owner']))
+            <a href="{{ route('pos.settings') }}" class="sidebar-link {{ request()->routeIs('pos.settings') ? 'active' : '' }} flex items-center gap-3 px-4 py-2 rounded-xl">
+                <i data-lucide="settings-2" class="w-4 h-4"></i> Pengaturan POS
+            </a>
+            @endif
             <a href="{{ route('profile.edit') }}" class="sidebar-link {{ request()->routeIs('profile.edit') ? 'active' : '' }} flex items-center gap-3 px-4 py-2 rounded-xl">
                 <i data-lucide="user-cog" class="w-4 h-4"></i> Pengaturan Profil
             </a>
@@ -223,33 +233,6 @@
     <script>
         lucide.createIcons();
 
-        // Fitur Auto Logout setelah 5 menit tidak aktif
-        let inactivityTime = function () {
-            let time;
-            window.onload = resetTimer;
-            document.onmousemove = resetTimer;
-            document.onkeypress = resetTimer;
-            document.ontouchstart = resetTimer;
-            document.onclick = resetTimer;
-
-            function logout() {
-                const logoutForm = document.createElement('form');
-                logoutForm.method = 'POST';
-                logoutForm.action = "{{ route('logout') }}";
-                const csrfInput = document.createElement('input');
-                csrfInput.type = 'hidden';
-                csrfInput.name = '_token';
-                csrfInput.value = "{{ csrf_token() }}";
-                logoutForm.appendChild(csrfInput);
-                document.body.appendChild(logoutForm);
-                logoutForm.submit();
-            }
-
-            function resetTimer() {
-                clearTimeout(time);
-                time = setTimeout(logout, 5 * 60 * 1000); 
-            }
-        };
         function toggleSidebar() {
             const sidebar = document.getElementById('sidebar');
             const overlay = document.getElementById('sidebar-overlay');
@@ -263,8 +246,6 @@
                 overlay.classList.add('hidden');
             }
         }
-
-        inactivityTime();
 
         // Global SweetAlert Delete Confirmation
         document.addEventListener('click', function(e) {

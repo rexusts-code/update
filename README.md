@@ -30,26 +30,76 @@ Antarmuka pengguna yang dirancang dengan estetika modern, micro-animations, dan 
 
 ---
 
-## 🛠️ Fitur Unggulan
+## 🚀 Daftar Fitur Lengkap (Current Version)
 
-### 📦 Manajemen Inventaris & Gudang
-- **Smart Stock**: Notifikasi otomatis saat stok mencapai batas minimum.
-- **Multi-Warehouse**: Pindahkan stok antar gudang dengan satu klik.
-- **Master Data**: Kelola Brand, Satuan, dan Kategori secara dinamis.
+Berikut adalah ringkasan seluruh fitur yang telah diimplementasikan dalam sistem InventoCore:
 
-### 🛒 Penjualan & Kasir (POS)
-- **Real-time Checkout**: Hitung otomatis total belanja, diskon, dan PPN.
-- **Customer Tracking**: Hubungkan transaksi dengan data pelanggan untuk analisis loyalitas.
-- **Invoice Generator**: Cetak faktur profesional dalam format PDF secara otomatis.
+### 📊 1. Dashboard Utama (Business Insights)
+- **Dashboard Ringkasan**: Statistik real-time total barang, stok kritis, total pendapatan, dan total fisik unit.
+- **Grafik Performa**: Visualisasi tren penjualan harian dengan filter periode (7 hari, 30 hari, 90 hari).
+- **Aktivitas Terakhir**: Log transaksi terbaru (masuk/keluar) secara otomatis.
 
-### 💰 Analisis Keuangan (Auto-Journal)
-- **Laba Rugi**: Laporan otomatis berdasarkan pendapatan real-time dan biaya operasional.
-- **Arus Kas**: Pantau setiap rupiah yang masuk dan keluar tanpa input manual.
-- **Kartu Stok**: Lacak mutasi barang secara mendetail (Siapa, Kapan, Berapa).
+### 🛒 2. Point of Sale (POS)
+- **Sistem Kasir**: Interface penjualan yang cepat dengan pencarian produk otomatis.
+- **Multi-Metode Pembayaran**: Dukungan Cash, Bank Transfer, dan QRIS.
+- **Pengaturan Pembayaran**: Kelola dan aktifkan/nonaktifkan metode pembayaran secara dinamis.
+- **Riwayat Transaksi**: Log lengkap seluruh transaksi POS.
+- **Cetak Struk/PDF**: Export riwayat transaksi ke format PDF profesional.
 
----
+### 📦 3. Manajemen Inventaris & Gudang
+- **Inventory CRUD**: Pengelolaan data barang lengkap dengan harga beli, harga jual, dan stok.
+- **Multi-Warehouse**: Pengelolaan banyak gudang dan fitur **Transfer Stok** antar gudang.
+- **Master Data**: Manajemen Brand dan Satuan (Unit) barang secara terpusat.
+- **Stock Opname**: Audit fisik stok barang dengan laporan selisih otomatis dan export PDF.
+- **Zero-Negative Stock**: Sistem validasi yang mencegah stok menjadi minus.
 
-## 🌐 API Reference (Headless Ready)
+### 💰 4. Sistem Akuntansi & Keuangan (Financials)
+- **Automatic Ledger Integration**: Setiap transaksi POS otomatis menjurnal ke buku besar (Kas/Bank, Pendapatan, HPP, dan Persediaan).
+- **Chart of Accounts (COA)**: Sistem akun standar akuntansi (Asset, Liability, Equity, Revenue, Expense).
+- **Manajemen Hutang (Debts)**: Lacak hutang ke supplier, status pembayaran, dan export data hutang ke PDF.
+- **Buku Besar (General Ledger)**: Pencatatan jurnal manual dan otomatis untuk setiap transaksi perusahaan.
+- **Laporan Laba Rugi (P&L)**: Analisis keuntungan bersih otomatis berdasarkan perhitungan HPP (Cost of Goods Sold).
+- **Laporan Arus Kas (Cash Flow)**: Pantau likuiditas keuangan secara real-time.
+
+### 📈 7. Pusat Laporan & Export (Analytics)
+- **Laporan Komprehensif**: Tersedia berbagai jenis laporan dalam format Web dan PDF:
+  - **Laporan Penjualan (POS History)**
+  - **Laporan Laba Rugi (Profit & Loss)**
+  - **Laporan Arus Kas (Cash Flow)**
+  - **Laporan Stok & Inventaris**
+  - **Laporan Kartu Stok** (Mutasi per item)
+  - **Laporan Hutang & Piutang**
+  - **Laporan Purchase Order & Invoice**
+- **Multi-Format Export**: Dukungan penuh untuk format PDF (professional styling) dan CSV.
+
+### 🧾 8. Pembelian & Faktur (Procurement)
+- **Purchase Orders (PO)**: Buat pesanan pembelian ke supplier dan fitur **Penerimaan Barang** otomatis ke stok.
+- **Invoicing**: Kelola faktur pelanggan, pelacakan status pembayaran (Paid/Unpaid), dan export PDF.
+
+### 👥 9. Manajemen Kontak & Pengguna
+- **Supplier & Customer**: Database lengkap pemasok dan pelanggan.
+- **User Management**: Pengelolaan user dengan Role-Based Access Control (Admin, Manager, Kasir, Owner).
+- **Profile Settings**: Update informasi akun dan keamanan masing-masing user.
+
+### 🔐 10. Keamanan & Integritas Data (Security)
+- **Role-Based Access Control (RBAC)**: Pembatasan akses fitur yang ketat untuk Admin, Manager, Kasir, dan Owner.
+- **Audit Trail & Data Integrity**: Pencegahan penghapusan barang yang memiliki riwayat transaksi untuk menjaga validitas laporan keuangan.
+- **Sanctum API Protection**: Seluruh endpoint API dilindungi oleh otentikasi token yang aman.
+- **Form Validation & Sanitization**: Validasi input ketat untuk mencegah data sampah atau duplikasi SKU.
+
+### 🎨 11. UI/UX & Teknologi (Premium Stack)
+- **Modern Tech Stack**: Dibangun dengan Laravel 11, Tailwind CSS, Alpine.js, dan Vite.
+- **Premium Typography**: Menggunakan kombinasi font **Plus Jakarta Sans** dan **Inter** untuk keterbacaan maksimal.
+- **Interactive Elements**:
+  - **SweetAlert2**: Dialog konfirmasi penghapusan dan notifikasi yang elegan.
+  - **Lucide Icons**: Koleksi ikon modern dan konsisten di seluruh dashboard.
+  - **Chart.js**: Grafik performa bisnis yang interaktif.
+- **Mobile Responsive**: Sidebar dengan mode overlay yang dioptimalkan untuk perangkat mobile.
+
+### ⚙️ 12. Fitur Pendukung Lainnya
+- **Image Uploads**: Dukungan unggah gambar untuk produk dan QRIS pembayaran.
+- **Global Search**: Pencarian cepat di modul inventaris berdasarkan nama, SKU, atau kategori.
+- **Auto-Stock Reconciliation**: Penyesuaian stok otomatis saat proses Stock Opname selesai.
 
 InventoCore menyediakan **100% System Coverage** via API. Sempurna untuk Developer yang ingin membangun frontend sendiri.
 

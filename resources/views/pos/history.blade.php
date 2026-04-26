@@ -27,6 +27,7 @@
                         <th class="px-6 py-4 text-xs font-bold text-slate-400 uppercase tracking-wider">Tanggal</th>
                         <th class="px-6 py-4 text-xs font-bold text-slate-400 uppercase tracking-wider">Barang</th>
                         <th class="px-6 py-4 text-xs font-bold text-slate-400 uppercase tracking-wider text-center">Jumlah</th>
+                        <th class="px-6 py-4 text-xs font-bold text-slate-400 uppercase tracking-wider text-center">Metode</th>
                         <th class="px-6 py-4 text-xs font-bold text-slate-400 uppercase tracking-wider text-right">Total</th>
                     </tr>
                 </thead>
@@ -36,6 +37,11 @@
                         <td class="px-6 py-4 text-sm text-slate-600">{{ $trx->transaction_date }}</td>
                         <td class="px-6 py-4 font-bold text-slate-900">{{ $trx->item->name }}</td>
                         <td class="px-6 py-4 text-center">{{ $trx->quantity }} Unit</td>
+                        <td class="px-6 py-4 text-center">
+                            <span class="px-2 py-1 rounded-lg text-[10px] font-bold uppercase {{ $trx->payment_method == 'cash' ? 'bg-emerald-50 text-emerald-600' : ($trx->payment_method == 'qris' ? 'bg-blue-50 text-blue-600' : 'bg-purple-50 text-purple-600') }}">
+                                {{ $trx->payment_method ?? 'cash' }}
+                            </span>
+                        </td>
                         <td class="px-6 py-4 text-right font-black text-emerald-600">Rp {{ number_format($trx->total_price, 0, ',', '.') }}</td>
                     </tr>
                     @empty

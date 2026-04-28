@@ -3,8 +3,8 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use App\Models\Item;
-use App\Models\Transaction;
+use App\Models\Barang;
+use App\Models\Transaksi;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -22,14 +22,14 @@ class POSApiController extends Controller
         try {
             DB::transaction(function() use ($request) {
                 foreach ($request->items as $cartItem) {
-                    $item = Item::where('id', $cartItem['id'])->lockForUpdate()->firstOrFail();
+                    $item = Barang::where('id', $cartItem['id'])->lockForUpdate()->firstOrFail();
                     
                     if ($item->stock < $cartItem['qty']) {
                         throw new \Exception("Stok barang '{$item->name}' tidak mencukupi");
                     }
 
                     $item->decrement('stock', $cartItem['qty']);
-                    Transaction::create([
+                    Transaksi::create([
                         'item_id' => $item->id,
                         'customer_id' => $request->customer_id,
                         'type' => 'income',

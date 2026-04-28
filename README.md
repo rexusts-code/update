@@ -13,6 +13,28 @@
 
 ---
 
+## ⚡ Update Sistem Terbaru (April 2026)
+
+Berikut adalah perubahan dan peningkatan fitur mutakhir yang baru saja diterapkan:
+
+### 1. 🌗 Aksesibilitas Tema Gelap (Dark & Light Mode)
+* **Toggle Global:** Tombol pengganti tema telah diintegrasikan ke bilah atas Desktop maupun Header Mobile.
+* **State Management:** Memanfaatkan `localStorage` untuk mengingat preferensi visual user secara terus-menerus.
+* **High-Contrast Correction:** Palet warna dark mode menggunakan perpaduan kontras tinggi (`#030712`) untuk memperbaiki masalah keterbacaan tulisan pudar.
+
+### 2. 📂 Penyaringan Bertingkat Stok Barang
+* **Filter Dropdown Kategori:** Modul Inventaris menyertakan filter kategori barang.
+* **Action Barrier:** Mekanisme manual yang mewajibkan klik tombol *"Filter"* demi meredam beban kueri berat pada server.
+
+### 3. 🏷️ Relasi Kategori-Merek POS Dinamis
+* **Cascading Filter:** Dropdown merek/brand pada kasir POS kini secara pintar menyusut atau meluas mengikuti kategori barang yang sedang aktif.
+
+### 4. 🔄 Manajemen Data Pembayaran & Seeder Skala Besar
+* **Permanent Gateways:** Metode Pembayaran tunai/non-tunai tidak ikut terhapus setiap kali admin melakukan *re-seeding*.
+* **500+ Data Dummy:** Penyematan ratusan produk ritel lokal siap pakai.
+
+---
+
 ## 💎 Apa yang Membuat InventoCore Berbeda?
 
 ### 🚀 Dual-Engine Architecture
@@ -41,15 +63,17 @@ Berikut adalah ringkasan seluruh fitur yang telah diimplementasikan dalam sistem
 
 ### 🛒 2. Point of Sale (POS)
 - **Sistem Kasir**: Interface penjualan yang cepat dengan pencarian produk otomatis.
+- **Cascading Brand Filter**: Dropdown merek dinamis yang hanya memunculkan pilihan merk berdasarkan kategori barang terpilih.
 - **Multi-Metode Pembayaran**: Dukungan Cash, Bank Transfer, dan QRIS.
-- **Pengaturan Pembayaran**: Kelola dan aktifkan/nonaktifkan metode pembayaran secara dinamis.
+- **Pengaturan Pembayaran Permanen**: Metode pembayaran aman dan tidak terhapus otomatis pasca pembaruan seeder.
 - **Riwayat Transaksi**: Log lengkap seluruh transaksi POS.
 - **Cetak Struk/PDF**: Export riwayat transaksi ke format PDF profesional.
 
 ### 📦 3. Manajemen Inventaris & Gudang
 - **Inventory CRUD**: Pengelolaan data barang lengkap dengan harga beli, harga jual, dan stok.
+- **Action-Barrier Category Filter**: Filter stok inventaris berdasarkan kategori barang yang wajib memicu penekanan tombol *Filter*.
 - **Multi-Warehouse**: Pengelolaan banyak gudang dan fitur **Transfer Stok** antar gudang.
-- **Master Data**: Manajemen Brand dan Satuan (Unit) barang secara terpusat.
+- **Master Data**: Manajemen Brand dan Satuan (Unit) barang secara terpusat dengan payload 500+ dummy ritel lokal.
 - **Stock Opname**: Audit fisik stok barang dengan laporan selisih otomatis dan export PDF.
 - **Zero-Negative Stock**: Sistem validasi yang mencegah stok menjadi minus.
 
@@ -89,6 +113,7 @@ Berikut adalah ringkasan seluruh fitur yang telah diimplementasikan dalam sistem
 
 ### 🎨 11. UI/UX & Teknologi (Premium Stack)
 - **Modern Tech Stack**: Dibangun dengan Laravel 11, Tailwind CSS, Alpine.js, dan Vite.
+- **Global Theme Switcher**: Aksesibilitas penukar tema Terang & Gelap ramah kontras tinggi.
 - **Premium Typography**: Menggunakan kombinasi font **Plus Jakarta Sans** dan **Inter** untuk keterbacaan maksimal.
 - **Interactive Elements**:
   - **SweetAlert2**: Dialog konfirmasi penghapusan dan notifikasi yang elegan.
@@ -172,7 +197,7 @@ Gunakan panduan ini untuk menguji seluruh sistem backend InventoCore melalui Pos
 ### **Prasyarat**
 - PHP 8.3+ & Composer
 - Node.js & NPM
-- Database (PostgreSQL / MySQL)
+- Database (PostgreSQL)
 
 ### **Langkah Instalasi**
 ```bash
@@ -208,3 +233,4 @@ php artisan serve
   <p><i>"Satu Platform, Beribu Solusi Bisnis."</i></p>
 </div>
 # update
+22

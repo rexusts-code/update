@@ -13,19 +13,5 @@
             @include('profile.partials.update-profile-information-form')
         </div>
     </div>
-
-    <!-- Ganti Kata Sandi -->
-    <div class="card p-8">
-        <div class="max-w-xl">
-            @include('profile.partials.update-password-form')
-        </div>
-    </div>
-
-    <!-- Hapus Akun -->
-    <div class="card p-8 border-rose-100 bg-rose-50/30">
-        <div class="max-w-xl">
-            @include('profile.partials.delete-user-form')
-        </div>
-    </div>
 </div>
 @endsection
